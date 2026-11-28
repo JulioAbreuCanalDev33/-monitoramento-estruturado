@@ -428,6 +428,8 @@ async function main() {
       status: "Resolvida",
       valor: 850,
       observacoes: "Seguro acionado.",
+      created_at: "2026-11-26T12:25:00-03:00",
+      updated_at: "2026-11-26T13:00:00-03:00",
     },
     {
       id: IDS.ocorrencias.alarme,
@@ -441,6 +443,8 @@ async function main() {
       status: "Em análise",
       valor: 300,
       observacoes: "Imagens em análise.",
+      created_at: "2026-11-25T21:15:00-03:00",
+      updated_at: "2026-11-26T09:00:00-03:00",
     },
     {
       id: IDS.ocorrencias.dano,
@@ -454,6 +458,8 @@ async function main() {
       status: "Arquivada",
       valor: 450,
       observacoes: "Sem testemunhas.",
+      created_at: "2026-11-24T16:05:00-03:00",
+      updated_at: "2026-11-24T17:00:00-03:00",
     },
   ].map((row) => ({ ...row, organization_id: ORG_ID })));
 
