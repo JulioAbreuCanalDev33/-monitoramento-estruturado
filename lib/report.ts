@@ -1,7 +1,7 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import ExcelJS from "exceljs";
 import PDFDocument from "pdfkit";
+import helvetica from "pdfkit/standard-fonts/Helvetica";
+import helveticaBold from "pdfkit/standard-fonts/HelveticaBold";
 import type { SessionContext } from "@/lib/auth";
 import type { EntityDef } from "@/lib/entities";
 import { formatCurrency, formatDateTime } from "@/lib/format";
@@ -112,19 +112,13 @@ export async function buildPdf(
   rows: Record<string, unknown>[],
   filters: ReportFilters,
 ): Promise<Uint8Array> {
-  let regular: Buffer | undefined;
-  let bold: Buffer | undefined;
-  try {
-    [regular, bold] = await Promise.all([
-      readFile(path.join(process.cwd(), "assets/fonts/LiberationSans-Regular.ttf")),
-      readFile(path.join(process.cwd(), "assets/fonts/LiberationSans-Bold.ttf")),
-    ]);
-  } catch {
-    // Em ambientes sem os arquivos TTF, usa as fontes padrão do PDFKit.
-  }
+  const { registerStdFonts } = (await import("pdfkit")) as unknown as {
+    registerStdFonts: (...fonts: unknown[]) => void;
+  };
+  registerStdFonts(helvetica, helveticaBold);
 
-  const regularFont = regular ? "Regular" : "Helvetica";
-  const boldFont = bold ? "Bold" : "Helvetica-Bold";
+  const regularFont = "Helvetica";
+  const boldFont = "Helvetica-Bold";
 
   const doc = new PDFDocument({
     size: "A4",
@@ -135,8 +129,6 @@ export async function buildPdf(
       Author: "Monitoramento Estruturado",
     },
   });
-  if (regular) doc.registerFont("Regular", regular);
-  if (bold) doc.registerFont("Bold", bold);
 
   const chunks: Buffer[] = [];
   const stream = new Promise<Buffer>((resolve, reject) => {

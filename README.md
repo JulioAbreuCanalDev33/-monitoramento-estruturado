@@ -76,7 +76,7 @@ Todos os módulos têm:
 - Anexos por entidade, com nome, tipo MIME, tamanho e data.
 - Download e exclusão de anexos respeitando a organização.
 - Exportação de cada entidade em **PDF** e **Excel**, com filtros de período e status.
-- PDFs usam fontes TTF locais (com fallback para fontes padrão) para manter acentos corretos em produção.
+- PDFs usam fontes padrão embutidas no bundle do PDFKit, com acentos em pt-BR e sem dependência de arquivos no servidor.
 
 ---
 
