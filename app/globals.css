@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+:root {
+  --brand: #0f4c81;
+  --brand-dark: #0a365c;
+  --accent: #f59e0b;
+  --surface: #f4f7fb;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--surface);
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-card {
+  @apply rounded-2xl border border-slate-200 bg-white shadow-sm;
+}
+
+.app-input {
+  @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100;
+}
+
+.app-label {
+  @apply mb-1.5 block text-sm font-medium text-slate-700;
+}
+
+.app-btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.app-btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-sky-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-800 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.app-btn-soft {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.app-btn-danger {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.app-table th {
+  @apply border-b border-slate-200 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500;
+}
+
+.app-table td {
+  @apply border-b border-slate-100 px-4 py-3 text-sm text-slate-700;
+}
+
+.app-table tr:last-child td {
+  @apply border-b-0;
+}
+
+.badge {
+  @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold;
+}
