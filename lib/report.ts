@@ -112,10 +112,19 @@ export async function buildPdf(
   rows: Record<string, unknown>[],
   filters: ReportFilters,
 ): Promise<Uint8Array> {
-  const [regular, bold] = await Promise.all([
-    readFile(path.join(process.cwd(), "assets/fonts/LiberationSans-Regular.ttf")),
-    readFile(path.join(process.cwd(), "assets/fonts/LiberationSans-Bold.ttf")),
-  ]);
+  let regular: Buffer | undefined;
+  let bold: Buffer | undefined;
+  try {
+    [regular, bold] = await Promise.all([
+      readFile(path.join(process.cwd(), "assets/fonts/LiberationSans-Regular.ttf")),
+      readFile(path.join(process.cwd(), "assets/fonts/LiberationSans-Bold.ttf")),
+    ]);
+  } catch {
+    // Em ambientes sem os arquivos TTF, usa as fontes padrão do PDFKit.
+  }
+
+  const regularFont = regular ? "Regular" : "Helvetica";
+  const boldFont = bold ? "Bold" : "Helvetica-Bold";
 
   const doc = new PDFDocument({
     size: "A4",
@@ -126,8 +135,8 @@ export async function buildPdf(
       Author: "Monitoramento Estruturado",
     },
   });
-  doc.registerFont("Regular", regular);
-  doc.registerFont("Bold", bold);
+  if (regular) doc.registerFont("Regular", regular);
+  if (bold) doc.registerFont("Bold", bold);
 
   const chunks: Buffer[] = [];
   const stream = new Promise<Buffer>((resolve, reject) => {
@@ -140,8 +149,8 @@ export async function buildPdf(
   const pageWidth = doc.page.width - 72;
 
   const drawHeader = () => {
-    doc.font("Bold").fontSize(16).fillColor("#0f4c81").text(`Relatório de ${entity.title}`, 36, 36);
-    doc.font("Regular").fontSize(9).fillColor("#64748b").text(
+    doc.font(boldFont).fontSize(16).fillColor("#0f4c81").text(`Relatório de ${entity.title}`, 36, 36);
+    doc.font(regularFont).fontSize(9).fillColor("#64748b").text(
       `Gerado em ${formatDateTime(new Date().toISOString())}  |  ${rows.length} registro(s)` +
         `  |  Período: ${filters.inicio ?? "início"} a ${filters.fim ?? "fim"}` +
         `  |  Status: ${filters.status ?? "Todos"}`,
@@ -152,7 +161,7 @@ export async function buildPdf(
   };
 
   const drawTableHeader = (y: number) => {
-    doc.font("Bold").fontSize(8).fillColor("#ffffff");
+    doc.font(boldFont).fontSize(8).fillColor("#ffffff");
     const colWidth = pageWidth / columns.length;
     columns.forEach((field, index) => {
       doc.roundedRect(36 + index * colWidth, y, colWidth - 2, 20, 2).fill("#0f4c81");
@@ -176,7 +185,7 @@ export async function buildPdf(
     }
 
     const colWidth = pageWidth / columns.length;
-    doc.font("Regular").fontSize(7.5);
+    doc.font(regularFont).fontSize(7.5);
     columns.forEach((field, index) => {
       const text = cellText(entity, row, field.name);
       const x = 40 + index * colWidth;
@@ -195,7 +204,7 @@ export async function buildPdf(
   const pageCount = doc.bufferedPageRange().count;
   for (let index = 0; index < pageCount; index += 1) {
     doc.switchToPage(index);
-    doc.font("Regular").fontSize(8).fillColor("#94a3b8").text(
+    doc.font(regularFont).fontSize(8).fillColor("#94a3b8").text(
       `Página ${index + 1} de ${pageCount}`,
       36,
       doc.page.height - 28,
