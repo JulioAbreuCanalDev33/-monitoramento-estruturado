@@ -1,6 +1,23 @@
 # Monitoramento Estruturado
 
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript)
+[![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com/)
+[![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
+[![Zod](https://img.shields.io/badge/Zod-3E67B1?style=for-the-badge&logo=zod&logoColor=white)](https://zod.dev/)
+[![PDFKit](https://img.shields.io/badge/PDFKit-000000?style=for-the-badge)](https://pdfkit.org/)
+[![ExcelJS](https://img.shields.io/badge/ExcelJS-1D6F42?style=for-the-badge)](https://github.com/exceljs/exceljs)
+[![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![npm](https://img.shields.io/badge/npm-CB3837?style=for-the-badge&logo=npm&logoColor=white)](https://www.npmjs.com/)
+[![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)](https://git-scm.com/)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/JulioAbreuCanalDev33/-monitoramento-estruturado)
+
 Sistema web de gestão para empresas de monitoramento e vigilância, reconstruído em **Next.js + TypeScript** com **Supabase** como banco, autenticação e storage. Substitui o antigo projeto PHP estruturado, preservando o domínio funcional (clientes, agentes, atendimentos, rondas, ocorrências, vigilância veicular e prestadores) com uma arquitetura mais segura, tipada e fácil de manter.
+
+> **TypeScript** em toda a aplicação; **JavaScript** (`scripts/*.mjs`) nos scripts de seed.
 
 > Repositório: `JulioAbreuCanalDev33/-monitoramento-estruturado`  
 > Produção: `https://monitoramento-estruturado.vercel.app`
@@ -20,23 +37,71 @@ O isolamento entre organizações é feito por **Row Level Security (RLS)** no S
 
 ---
 
-## 🧱 Stack
+## 🧱 Stack principal
 
-| Camada | Tecnologia |
-| --- | --- |
-| Frontend e rotas | **Next.js 16** (App Router) + **React 19** |
-| Linguagem | **TypeScript** (strict mode) |
-| Estilo | **Tailwind CSS 4** (mobile-first) |
-| Banco | **Supabase Postgres** |
-| Autenticação | **Supabase Auth** com cookies via `@supabase/ssr` |
-| Autorização | **RLS** + perfis (`admin` / `user`) |
-| Arquivos | **Supabase Storage** (bucket privado `anexos`) |
-| Validação | **Zod** |
-| Ícones | **lucide-react** |
-| Relatórios | **PDFKit** (PDF) + **ExcelJS** (XLSX) |
-| Deploy | **Vercel** |
+| Camada | Tecnologia | Versão |
+| --- | --- | --- |
+| Frontend e rotas | **Next.js** (App Router, Server Actions) | 16.4.6 |
+| Interface | **React** + **React DOM** | 19.3.1 |
+| Linguagem da aplicação | **TypeScript** (`strict: true`) | 5.9.3 |
+| Linguagem dos scripts | **JavaScript** (`.mjs`, via `node --env-file`) | Node 20.9+ |
+| Estilo | **Tailwind CSS** + **PostCSS** (mobile-first) | 4.3.5 |
+| Banco / Auth / Storage | **Supabase** (`@supabase/supabase-js`, `@supabase/ssr`) | 2.119.2 / 0.12.7 |
+| Autorização | **RLS** no Postgres + perfis `admin` / `user` | — |
+| Validação | **Zod** | 4.6.7 |
+| Ícones | **lucide-react** | 0.545.0 |
+| PDF | **PDFKit** (fontes padrão embutidas) | 0.21.0 |
+| XLSX | **ExcelJS** | 4.4.0 |
+| Deploy | **Vercel** (Hobby) | — |
+| Versionamento | **Git** + **GitHub** | — |
 
 Não há PHP, MySQL, sessões em disco, `mysqli`, `wkhtmltopdf` nem uploads locais.
+
+---
+
+## 🧰 Tudo que foi usado
+
+Versões conferidas em `package.json`. A aplicação é TypeScript; os scripts de seed são JavaScript puro executados pelo Node.
+
+### Dependências de execução
+
+| Pacote | Versão | Onde é usado |
+| --- | --- | --- |
+| `next` | 16.4.6 | App Router, SSR, Server Actions, build e rotas de API |
+| `react` | 19.3.1 | Componentes e `useActionState` |
+| `react-dom` | 19.3.1 | Renderização no cliente/servidor |
+| `@supabase/ssr` | 0.12.7 | Sessão em cookies, clients de servidor e proxy |
+| `@supabase/supabase-js` | 2.119.2 | Auth, Postgres e Storage |
+| `zod` | 4.6.7 | Esquemas derivados de `lib/entities.ts` |
+| `lucide-react` | 0.545.0 | Ícones da interface, inclusive alternador de tema |
+| `pdfkit` | 0.21.0 | Geração dos PDFs (Helvetica/Helvetica-Bold embutidos) |
+| `exceljs` | 4.4.0 | Geração dos XLSX |
+
+### Dependências de desenvolvimento
+
+| Pacote | Versão | Onde é usado |
+| --- | --- | --- |
+| `typescript` | 5.9.3 | Checagem estática (`npm run typecheck`) |
+| `@types/node` | 22.20.7 | Tipos do Node nos scripts `.mjs`/configs |
+| `@types/react` | 19.3.3 | Tipos dos componentes React |
+| `@types/react-dom` | 19.3.0 | Tipos do React DOM |
+| `@types/pdfkit` | 0.17.7 | Tipos do PDFKit |
+| `tailwindcss` | 4.3.5 | Utilitários CSS, incluindo variante `dark` |
+| `@tailwindcss/postcss` | 4.3.5 | Integração do Tailwind com o PostCSS |
+
+### Infraestrutura e ferramentas
+
+| Ferramenta | Finalidade |
+| --- | --- |
+| **Node.js** 20.9+ (recomendado 22+) | executa Next.js e os scripts `seed.mjs` / `demo-data.mjs` |
+| **npm** 10+ | instalação de dependências e scripts do projeto |
+| **Supabase** (plano FREE) | Postgres, Auth, Storage privado, RLS e SQL Editor |
+| **Vercel** (Hobby) | build, deploy e domínio de produção |
+| **GitHub** | repositório remoto, histórico e pull/push |
+| **Git** | controle de versão e commits |
+| **PostCSS** | pipeline do Tailwind (`postcss.config.mjs`) |
+| **`.env.local`** + `node --env-file` | credenciais locais sem dependência de `dotenv` |
+| **Supabase SQL Editor** | aplicação manual de `supabase/schema.sql` |
 
 ---
 
@@ -85,25 +150,36 @@ Todos os módulos têm:
 
 ```text
 app/
-  (app)/                  # área autenticada
+  (app)/                    # área autenticada
     dashboard/
-    [entidade]/           # listagem, novo, detalhe e edição genéricos
+    [entidade]/             # listagem, novo, detalhe e edição genéricos
     relatorios/
     usuarios/
   api/
-    upload/               # upload de anexos
-    relatorios/[entidade]/# exportação PDF/XLSX
+    upload/                 # upload de anexos
+    relatorios/[entidade]/  # exportação PDF/XLSX
   login/
-components/               # tabelas, formulários, sidebar, topbar
+  globals.css               # Tailwind + tema claro/escuro
+  layout.tsx                # script de tema persistido no navegador
+components/                 # tabelas, formulários, sidebar, topbar, ThemeToggle
 lib/
-  supabase/               # clients server/client/middleware
-  entities.ts             # definição única das 7 entidades
-  actions.ts              # Server Actions de CRUD e usuários
-  validation.ts           # esquemas Zod derivados das entidades
-middleware.ts             # renovação de sessão e proteção de rotas
+  supabase/                 # clients server/client/middleware
+  entities.ts               # definição única das 7 entidades
+  actions.ts                # Server Actions de CRUD e usuários
+  validation.ts             # esquemas Zod derivados das entidades
+  report.ts                 # PDFKit + ExcelJS
+  format.ts                 # datas em America/Sao_Paulo
+middleware.ts               # renovação de sessão e proteção de rotas
 supabase/
-  schema.sql              # tabelas, RLS, storage e dados iniciais
-scripts/seed.mjs          # criação dos usuários de demonstração
+  schema.sql                # tabelas, RLS, storage e dados iniciais
+scripts/
+  seed.mjs                  # JavaScript: cria usuários iniciais
+  demo-data.mjs             # JavaScript: dados de demonstração idempotentes
+types/
+  pdfkit-standard-fonts.d.ts# tipos dos imports de fontes padrão
+next.config.ts              # configuração do Next.js
+postcss.config.mjs          # PostCSS + Tailwind
+tsconfig.json               # TypeScript strict
 ```
 
 A definição em `lib/entities.ts` alimenta formulários, tabelas, validação, rotas e relatórios. Isso evita o principal problema do legado PHP: campos diferentes entre formulário, controller, model e banco.
