@@ -133,7 +133,10 @@ Preencha `.env.local` com as credenciais do Supabase (veja a seção abaixo) e e
 # 2. Crie os usuários iniciais
 npm run seed
 
-# 3. Suba a aplicação
+# 3. (Opcional) popule dados de demonstração realistas
+npm run seed:demo
+
+# 4. Suba a aplicação
 npm run dev
 ```
 
@@ -183,6 +186,7 @@ Exclusões são restritas a administradores. Usuários comuns podem criar e edit
 | `npm run start` | serve o build local |
 | `npm run typecheck` | checagem TypeScript sem emitir arquivos |
 | `npm run seed` | cria administrador e usuário inicial no Supabase Auth |
+| `npm run seed:demo` | insere/atualiza clientes, agentes, atendimentos, rondas, ocorrências, vigilâncias, prestadores, auditoria e um anexo de exemplo |
 
 ---
 
@@ -205,7 +209,7 @@ Exclusões são restritas a administradores. Usuários comuns podem criar e edit
 1. Importe o repositório na Vercel (framework **Next.js**, root do projeto).
 2. Configure as variáveis de ambiente do painel da Vercel.
 3. Faça o deploy; a URL de produção será `https://monitoramento-estruturado.vercel.app`.
-4. Aplique `supabase/schema.sql` e rode `npm run seed` apontando para o projeto de produção.
+4. Aplique `supabase/schema.sql` e rode `npm run seed` apontando para o projeto de produção. Para uma demonstração completa, rode também `npm run seed:demo`.
 
 O build é feito com `npm run build`. Nenhuma variável pública expõe a chave secreta.
 
