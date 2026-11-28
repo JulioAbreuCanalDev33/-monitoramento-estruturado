@@ -50,7 +50,7 @@ export default async function RelatoriosPage() {
             <section key={entity.slug} className="app-card p-5">
               <h2 className="text-sm font-semibold text-slate-900">{entity.title}</h2>
               <p className="mt-1 text-xs text-slate-500">
-                Últimos 30 dias · até {new Intl.DateTimeFormat("pt-BR").format(new Date())}
+                Últimos 30 dias · até {new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo" }).format(new Date())}
               </p>
 
               <div className="mt-4 grid gap-2 sm:grid-cols-2">
