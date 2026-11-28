@@ -15,10 +15,12 @@ export function AttachmentList({
   anexos,
   slug,
   entityId,
+  canDelete,
 }: {
   anexos: Anexo[];
   slug: string;
   entityId: string;
+  canDelete: boolean;
 }) {
   if (anexos.length === 0) {
     return (
@@ -52,23 +54,25 @@ export function AttachmentList({
                 <Download className="h-4 w-4" aria-hidden />
               </button>
             </form>
-            <form action={deleteAttachment}>
-              <input type="hidden" name="slug" value={slug} />
-              <input type="hidden" name="entity_id" value={entityId} />
-              <input type="hidden" name="id" value={anexo.id} />
-              <button
-                type="submit"
-                className="rounded-lg p-2 text-rose-600 hover:bg-rose-50"
-                title="Excluir anexo"
-                onClick={(event) => {
-                  if (!window.confirm("Deseja realmente excluir este anexo?")) {
-                    event.preventDefault();
-                  }
-                }}
-              >
-                <Trash2 className="h-4 w-4" aria-hidden />
-              </button>
-            </form>
+            {canDelete && (
+              <form action={deleteAttachment}>
+                <input type="hidden" name="slug" value={slug} />
+                <input type="hidden" name="entity_id" value={entityId} />
+                <input type="hidden" name="id" value={anexo.id} />
+                <button
+                  type="submit"
+                  className="rounded-lg p-2 text-rose-600 hover:bg-rose-50"
+                  title="Excluir anexo"
+                  onClick={(event) => {
+                    if (!window.confirm("Deseja realmente excluir este anexo?")) {
+                      event.preventDefault();
+                    }
+                  }}
+                >
+                  <Trash2 className="h-4 w-4" aria-hidden />
+                </button>
+              </form>
+            )}
           </div>
         </li>
       ))}

@@ -170,6 +170,7 @@ export default async function EntityDetailPage({ params, searchParams }: Props) 
           }[]}
           slug={entity.slug}
           entityId={id}
+          canDelete={session.role === "admin"}
         />
       </section>
     </div>

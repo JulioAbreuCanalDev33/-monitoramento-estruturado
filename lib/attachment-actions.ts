@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getEntity } from "@/lib/entities";
-import { requireSession } from "@/lib/auth";
+import { requireAdmin, requireSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 
 const ALLOWED_TYPES = new Set([
@@ -109,7 +109,7 @@ export async function deleteAttachment(formData: FormData) {
   const id = String(formData.get("id") ?? "");
   if (!slug || !entityId || !id) redirect("/dashboard");
 
-  const session = await requireSession();
+  const session = await requireAdmin();
   const supabase = await createClient();
   const { data } = await supabase
     .from("anexos")
