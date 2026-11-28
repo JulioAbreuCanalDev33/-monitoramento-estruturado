@@ -24,7 +24,7 @@ export function AttachmentList({
 }) {
   if (anexos.length === 0) {
     return (
-      <p className="flex items-center gap-2 px-5 py-8 text-sm text-slate-500">
+      <p className="flex items-center gap-2 px-5 py-8 text-sm text-slate-500 dark:text-slate-400">
         <FileText className="h-4 w-4" aria-hidden />
         Nenhum anexo enviado.
       </p>
@@ -39,8 +39,8 @@ export function AttachmentList({
           className="flex flex-col gap-3 px-5 py-3 sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="min-w-0">
-            <p className="truncate text-sm font-medium text-slate-800">{anexo.nome}</p>
-            <p className="text-xs text-slate-500">
+            <p className="truncate text-sm font-medium text-slate-800 dark:text-slate-200">{anexo.nome}</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               {formatDateTime(anexo.created_at)} ·{" "}
               {anexo.tamanho ? `${(anexo.tamanho / 1024).toFixed(0)} KB` : "—"}
             </p>
@@ -61,7 +61,7 @@ export function AttachmentList({
                 <input type="hidden" name="id" value={anexo.id} />
                 <button
                   type="submit"
-                  className="rounded-lg p-2 text-rose-600 hover:bg-rose-50"
+                  className="rounded-lg p-2 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40"
                   title="Excluir anexo"
                   onClick={(event) => {
                     if (!window.confirm("Deseja realmente excluir este anexo?")) {

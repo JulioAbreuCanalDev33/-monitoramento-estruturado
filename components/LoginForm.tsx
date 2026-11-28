@@ -13,7 +13,7 @@ export function LoginForm({ redirectTo }: { redirectTo: string }) {
       <input type="hidden" name="redirect" value={redirectTo} />
 
       {state.error && (
-        <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+        <div className="rounded-xl border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/40 px-4 py-3 text-sm text-rose-700 dark:text-rose-300">
           {state.error}
         </div>
       )}
@@ -49,7 +49,7 @@ export function LoginForm({ redirectTo }: { redirectTo: string }) {
         {pending ? "Entrando..." : "Entrar no painel"}
       </button>
 
-      <p className="flex items-center justify-center gap-2 pt-2 text-xs text-slate-500">
+      <p className="flex items-center justify-center gap-2 pt-2 text-xs text-slate-500 dark:text-slate-400">
         <ShieldCheck className="h-4 w-4" aria-hidden />
         Acesso restrito à equipe autorizada
       </p>

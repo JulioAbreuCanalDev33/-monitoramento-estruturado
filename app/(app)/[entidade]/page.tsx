@@ -83,8 +83,8 @@ export default async function EntityListPage({ params, searchParams }: Props) {
     <div className="space-y-5">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">{entity.title}</h1>
-          <p className="mt-1 text-sm text-slate-500">{count ?? 0} registro(s) encontrado(s).</p>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">{entity.title}</h1>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{count ?? 0} registro(s) encontrado(s).</p>
         </div>
         <Link href={`/${entity.slug}/novo`} className="app-btn-primary">
           <Plus className="h-4 w-4" aria-hidden />
@@ -93,7 +93,7 @@ export default async function EntityListPage({ params, searchParams }: Props) {
       </div>
 
       {filters.sucesso && (
-        <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+        <div className="flex items-center gap-2 rounded-xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/40 px-4 py-3 text-sm text-emerald-700 dark:text-emerald-300">
           <CheckCircle2 className="h-4 w-4" aria-hidden />
           {filters.sucesso === "excluido" && "Registro excluído com sucesso."}
           {filters.sucesso === "criado" && "Registro cadastrado com sucesso."}
@@ -105,7 +105,7 @@ export default async function EntityListPage({ params, searchParams }: Props) {
         <div className="flex-1">
           <label className="app-label" htmlFor="busca">Buscar</label>
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" aria-hidden />
+            <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400 dark:text-slate-500" aria-hidden />
             <input id="busca" name="q" defaultValue={q} className="app-input !pl-9" placeholder="Digite um termo" />
           </div>
         </div>
@@ -138,7 +138,7 @@ export default async function EntityListPage({ params, searchParams }: Props) {
                 key={item}
                 href={`/${entity.slug}?${params.toString()}`}
                 className={`flex h-9 w-9 items-center justify-center rounded-lg text-sm font-semibold ${
-                  item === page ? "bg-sky-700 text-white" : "bg-white text-slate-600 hover:bg-slate-100"
+                  item === page ? "bg-sky-700 text-white" : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
                 }`}
               >
                 {item}

@@ -33,7 +33,7 @@ export function UserTable({ usuarios, currentUserId }: { usuarios: Usuario[]; cu
                 <tr key={usuario.id}>
                   <td className="font-medium">
                     {usuario.nome}
-                    {isSelf && <span className="ml-2 text-xs text-slate-400">(você)</span>}
+                    {isSelf && <span className="ml-2 text-xs text-slate-400 dark:text-slate-500">(você)</span>}
                   </td>
                   <td>{usuario.email}</td>
                   <td>
@@ -44,7 +44,7 @@ export function UserTable({ usuarios, currentUserId }: { usuarios: Usuario[]; cu
                         name="role"
                         defaultValue={usuario.role}
                         disabled={isSelf}
-                        className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs outline-none focus:border-sky-500"
+                        className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1 text-xs outline-none focus:border-sky-500"
                       >
                         <option value="user">Operador</option>
                         <option value="admin">Administrador</option>
@@ -52,7 +52,7 @@ export function UserTable({ usuarios, currentUserId }: { usuarios: Usuario[]; cu
                       <button
                         type="submit"
                         disabled={isSelf}
-                        className="rounded-lg px-2 py-1 text-xs font-semibold text-sky-700 hover:bg-sky-50 disabled:opacity-40"
+                        className="rounded-lg px-2 py-1 text-xs font-semibold text-sky-700 dark:text-sky-300 hover:bg-sky-50 dark:hover:bg-sky-950/40 disabled:opacity-40"
                       >
                         Salvar
                       </button>
@@ -62,7 +62,7 @@ export function UserTable({ usuarios, currentUserId }: { usuarios: Usuario[]; cu
                     <form action={updateUser}>
                       <input type="hidden" name="id" value={usuario.id} />
                       <input type="hidden" name="role" value={usuario.role} />
-                      <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-slate-600">
+                      <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
                         <input
                           type="checkbox"
                           name="ativo"
@@ -80,7 +80,7 @@ export function UserTable({ usuarios, currentUserId }: { usuarios: Usuario[]; cu
                       <button
                         type="submit"
                         disabled={isSelf}
-                        className="rounded-lg p-2 text-rose-600 hover:bg-rose-50 disabled:opacity-40"
+                        className="rounded-lg p-2 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 disabled:opacity-40"
                         title="Excluir acesso"
                         onClick={(event) => {
                           if (!window.confirm("Deseja realmente excluir este acesso?")) {

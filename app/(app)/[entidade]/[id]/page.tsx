@@ -76,7 +76,7 @@ export default async function EntityDetailPage({ params, searchParams }: Props) 
     <div className="space-y-5">
       <Link
         href={`/${entity.slug}`}
-        className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-slate-800"
+        className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden />
         Voltar para {entity.title.toLowerCase()}
@@ -86,8 +86,8 @@ export default async function EntityDetailPage({ params, searchParams }: Props) 
         <div
           className={`rounded-xl border px-4 py-3 text-sm ${
             erro
-              ? "border-rose-200 bg-rose-50 text-rose-700"
-              : "border-emerald-200 bg-emerald-50 text-emerald-700"
+              ? "border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300"
+              : "border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300"
           }`}
         >
           {erro ?? mensagem}
@@ -95,10 +95,10 @@ export default async function EntityDetailPage({ params, searchParams }: Props) 
       )}
 
       <div className="app-card overflow-hidden">
-        <div className="flex flex-col justify-between gap-3 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-3 border-b border-slate-100 dark:border-slate-800 px-5 py-4 sm:flex-row sm:items-center">
           <div>
-            <h1 className="text-xl font-bold text-slate-900">{entity.singular}</h1>
-            <p className="mt-0.5 text-xs text-slate-500">
+            <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100">{entity.singular}</h1>
+            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
               Registro criado em {formatDateTime(String(record.created_at))}
             </p>
           </div>
@@ -117,10 +117,10 @@ export default async function EntityDetailPage({ params, searchParams }: Props) 
                 : valor(raw, field.type);
             return (
               <div key={field.name} className="min-w-0">
-                <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                   {field.label}
                 </dt>
-                <dd className="mt-1 break-words text-sm text-slate-800">
+                <dd className="mt-1 break-words text-sm text-slate-800 dark:text-slate-200">
                   {field.type === "textarea" ? (
                     <span className="whitespace-pre-wrap">{display}</span>
                   ) : (
@@ -134,14 +134,14 @@ export default async function EntityDetailPage({ params, searchParams }: Props) 
       </div>
 
       <section className="app-card overflow-hidden">
-        <div className="border-b border-slate-100 px-5 py-4">
-          <h2 className="text-sm font-semibold text-slate-900">Anexos</h2>
-          <p className="mt-0.5 text-xs text-slate-500">
+        <div className="border-b border-slate-100 dark:border-slate-800 px-5 py-4">
+          <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Anexos</h2>
+          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
             Imagens, PDFs e documentos deste registro. Máximo 4 MB por arquivo.
           </p>
         </div>
 
-        <form action={uploadAttachment} className="flex flex-col gap-3 border-b border-slate-100 p-5 sm:flex-row sm:items-end">
+        <form action={uploadAttachment} className="flex flex-col gap-3 border-b border-slate-100 dark:border-slate-800 p-5 sm:flex-row sm:items-end">
           <input type="hidden" name="slug" value={entity.slug} />
           <input type="hidden" name="entity_id" value={id} />
           <div className="flex-1">
@@ -152,7 +152,7 @@ export default async function EntityDetailPage({ params, searchParams }: Props) 
               type="file"
               required
               accept=".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx"
-              className="app-input file:mr-3 file:rounded-lg file:border-0 file:bg-sky-50 file:px-3 file:py-1 file:text-xs file:font-semibold file:text-sky-700"
+              className="app-input file:mr-3 file:rounded-lg file:border-0 file:bg-sky-50 dark:file:bg-sky-950/40 file:px-3 file:py-1 file:text-xs file:font-semibold file:text-sky-700 dark:file:text-sky-300"
             />
           </div>
           <button type="submit" className="app-btn-primary sm:w-44">

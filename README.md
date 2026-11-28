@@ -49,6 +49,7 @@ Não há PHP, MySQL, sessões em disco, `mysqli`, `wkhtmltopdf` nem uploads loca
 - Redirecionamento seguro para a URL solicitada após o login.
 - Painel com contadores reais e atividade recente.
 - Gestão de usuários internos (admin): criar, editar papel e desativar/excluir.
+- Modo escuro: segue a preferência do sistema e permite alternância manual persistida no navegador.
 
 ### Módulos operacionais
 

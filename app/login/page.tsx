@@ -22,8 +22,8 @@ export default async function LoginPage({ searchParams }: Props) {
         </div>
 
         <div className="app-card p-6 sm:p-8">
-          <h2 className="mb-1 text-lg font-semibold text-slate-900">Bem-vindo de volta</h2>
-          <p className="mb-6 text-sm text-slate-500">Use as credenciais fornecidas pelo administrador.</p>
+          <h2 className="mb-1 text-lg font-semibold text-slate-900 dark:text-slate-100">Bem-vindo de volta</h2>
+          <p className="mb-6 text-sm text-slate-500 dark:text-slate-400">Use as credenciais fornecidas pelo administrador.</p>
           <LoginForm redirectTo={redirectTo} />
         </div>
 

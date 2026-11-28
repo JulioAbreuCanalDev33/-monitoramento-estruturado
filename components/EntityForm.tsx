@@ -59,9 +59,9 @@ function renderField(
           id={id}
           name={field.name}
           defaultChecked={Boolean(value)}
-          className="h-4 w-4 rounded border-slate-300 text-sky-700 focus:ring-sky-500"
+          className="h-4 w-4 rounded border-slate-300 dark:border-slate-700 text-sky-700 dark:text-sky-300 focus:ring-sky-500"
         />
-        <span className="text-sm text-slate-700">Sim</span>
+        <span className="text-sm text-slate-700 dark:text-slate-300">Sim</span>
       </label>
     );
   } else if (field.type === "datetime") {
@@ -89,13 +89,13 @@ function renderField(
     <div key={field.name} className={field.type === "textarea" ? "sm:col-span-2" : ""}>
       {field.type !== "boolean" && (
         <label className="app-label" htmlFor={id}>
-          {field.label} {field.required && <span className="text-rose-600">*</span>}
+          {field.label} {field.required && <span className="text-rose-600 dark:text-rose-400">*</span>}
         </label>
       )}
       {field.type === "boolean" && <span className="app-label block">{field.label}</span>}
       {input}
       {error && (
-        <p id={`${id}-erro`} className="mt-1 text-xs text-rose-600">
+        <p id={`${id}-erro`} className="mt-1 text-xs text-rose-600 dark:text-rose-400">
           {error}
         </p>
       )}
@@ -109,7 +109,7 @@ export function EntityForm({ entity, action, values = {}, selectOptions, mode }:
   return (
     <form action={formAction} className="space-y-5">
       {state.error && (
-        <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+        <div className="rounded-xl border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/40 px-4 py-3 text-sm text-rose-700 dark:text-rose-300">
           {state.error}
         </div>
       )}
@@ -120,7 +120,7 @@ export function EntityForm({ entity, action, values = {}, selectOptions, mode }:
         )}
       </div>
 
-      <div className="flex flex-col-reverse gap-2 border-t border-slate-100 pt-4 sm:flex-row sm:justify-end">
+      <div className="flex flex-col-reverse gap-2 border-t border-slate-100 dark:border-slate-800 pt-4 sm:flex-row sm:justify-end">
         <Link href={`/${entity.slug}`} className="app-btn-soft">
           Cancelar
         </Link>

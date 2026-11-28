@@ -1,10 +1,19 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --brand: #0f4c81;
   --brand-dark: #0a365c;
   --accent: #f59e0b;
   --surface: #f4f7fb;
+  --text: #0f172a;
+}
+
+.dark {
+  --surface: #0b1220;
+  --text: #e2e8f0;
+  color-scheme: dark;
 }
 
 html {
@@ -13,7 +22,7 @@ html {
 
 body {
   background: var(--surface);
-  color: #0f172a;
+  color: var(--text);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -59,4 +68,48 @@ body {
 
 .badge {
   @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold;
+}
+
+/* Modo escuro */
+.dark .app-card {
+  border-color: #1e293b;
+  background-color: #0f172a;
+}
+
+.dark .app-input {
+  border-color: #334155;
+  background-color: #020617;
+  color: #e2e8f0;
+}
+
+.dark .app-input::placeholder {
+  color: #64748b;
+}
+
+.dark .app-label {
+  color: #cbd5e1;
+}
+
+.dark .app-btn-soft {
+  border-color: #334155;
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+
+.dark .app-btn-soft:hover {
+  background-color: #1e293b;
+}
+
+.dark .app-table th {
+  border-color: #1e293b;
+  color: #94a3b8;
+}
+
+.dark .app-table td {
+  border-color: #1e293b;
+  color: #cbd5e1;
+}
+
+.dark .app-table tr:last-child td {
+  border-bottom-color: transparent;
 }
